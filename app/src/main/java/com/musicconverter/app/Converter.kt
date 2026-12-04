@@ -534,6 +534,7 @@ object Converter {
             }
 
             MusicLibrary.save(app, pressed.file, song)
+            LocalLibrary.refresh(app) // new MP3 appears in the player library
             Storage.markProcessed(app, song)
             processed.add(song.url)
 

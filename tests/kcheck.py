@@ -81,7 +81,7 @@ for f in KT:
         end = match_paren(clean[f], m.end() - 1)
         fields = []
         for p in split_top(clean[f][m.end():end]):
-            nm = re.match(r"(?:val|var)\s+(\w+)", p)
+            nm = re.match(r"(?:(?:private|internal|protected|override)\s+)*(?:val|var)\s+(\w+)", p.strip())
             if nm: fields.append((nm.group(1), "=" in p))
         dataclasses[m.group(1)] = fields
 all_fields = {n for v in dataclasses.values() for n, _ in v}
@@ -245,7 +245,7 @@ check_java_interop()
 KOTLIN_BUILTIN = set("""String Int Long Float Double Boolean Byte Char Unit Any Nothing Pair List Map Set MutableList MutableSet
 ArrayList HashMap HashSet Exception Throwable IllegalStateException IllegalArgumentException Regex Result Array ByteArray
 IntArray Iterable Sequence Comparable CharSequence Number Triple StringBuilder RuntimeException Error Class
-Void Thread Math System Character Locale Charsets Charset OptIn Composable Suppress JvmStatic Volatile""".split())
+Void Thread Math System Character Locale Charsets Charset OptIn Composable Suppress JvmStatic Volatile FloatArray SecurityException UnsupportedOperationException""".split())
 ANDROID_AUTO = set()
 def check_imports():
     own = {os.path.basename(f)[:-3] for f in KT}

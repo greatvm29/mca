@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             AppTheme {
-                MainScreen(
+                CrateRootScreen(
                     sharedUrl = sharedUrl,
                     onSharedUrlConsumed = { sharedUrl = null }
                 )

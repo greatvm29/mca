@@ -51,6 +51,17 @@ Tap any song to correct title / artist / album / genre / cover. "Edit all" chang
 - Artist and genre are written as a single value (Poweramp splits multi-value tags on `;` and `//`);
   album artist is set so an album stays together.
 
+## The player
+Crate also plays music. Tabs along the bottom: **Press** (the converter, unchanged), **Library**, **Playing**, **DSP**.
+- **Library** lists the device's music (MediaStore), filters to songs pressed by Crate, searches, and keeps playlists.
+  Songs finished by the converter appear automatically (the converter triggers a rescan; a MediaStore observer also keeps it current).
+  Without the audio permission only Crate's own songs are visible.
+- **Playing** - cover, seek bar, shuffle/repeat, queue, and a live spectrum drawn from the audio actually playing.
+- **DSP** - equaliser (bands come from the device), presets, bass boost, stereo widening, loudness gain. Applied to the real
+  audio session via Android audio effects; controls a device cannot honour are shown as "not supported".
+- Playback runs in a Media3 `MediaSessionService`: it continues in the background, shows notification / lock-screen controls,
+  and skips unreadable files instead of stopping.
+
 ## Tests (no Android SDK needed)
 `bash tests/run_all.sh` runs: a static analysis of the Kotlin, ~300 unit tests of the Java core,
 and real-MP3 tests (ffmpeg builds files, the code tags them, ffprobe reads them back, audio is
@@ -59,5 +70,7 @@ checked bit-for-bit). Needs a JDK and ffmpeg.
 ## Layout
 - `app/src/main/java/.../core/*.java` - pure Java, unit-tested: ID3 writer, MP3 length reader, LRC parser,
   match scoring, lyrics chooser, file names, yt-dlp error reader, progress/ETA maths
+- Player: `PlaybackService`, `AudioEngine`, `DspEngine` (+`DspStore`), `SpectrumTap`, `LocalLibrary`, `PlayerModels`, `LibraryScreen`,
+  `NowPlayingScreen`, `DspScreen`, `VisualizerView`, `PlayerComponents`, `CrateRootScreen`
 - `app/src/main/java/.../*.kt` - app: UI (Compose: Theme, Turntable, Components, Dialogs, MainScreen),
   yt-dlp engine, parallel converter, network lookups, MediaStore saving

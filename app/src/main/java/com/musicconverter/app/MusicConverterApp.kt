@@ -6,5 +6,7 @@ class MusicConverterApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Converter.init(this)
+        LocalLibrary.init(this)
+        DspStore.init(this)
     }
 }
